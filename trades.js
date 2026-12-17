@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "es-2026-07-08",
+    "title": "ES",
+    "date": "2026-07-08",
+    "ticker": "ES",
+    "direction": "Long",
+    "result": "BE",
+    "category": "skip",
+    "subsection": "Large Wick",
+    "charts": {
+      "Daily": [
+        "es-2026-07-08-daily-mxs4ddp0-1.png"
+      ],
+      "7h": [
+        "es-2026-07-08-7h-mxs4deif-1.png"
+      ],
+      "LTF": [
+        "es-2026-07-08-ltf-mxs4dfby-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: Intraday manipulation of relevant low\n7h: Late London Reversal -> NY Continuation\nLTF: 5m continuation entry with target to Daily Open level\n\nI took the lagging asset, as NQ had already hit the Daily Open level when I entered.\n\nPro Tip: Usually, on large-wick reversal days, we want to use the Daily Open level as our TP"
+  },
+  {
     "id": "nq-2026-07-07",
     "title": "NQ",
     "date": "2026-07-07",
