@@ -16,6 +16,22 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-07-07",
+    "title": "NQ",
+    "date": "2026-07-07",
+    "ticker": "NQ",
+    "direction": "Short",
+    "result": "+2R",
+    "category": "take",
+    "subsection": "Breakout",
+    "images": [
+      "nq-2026-07-07-mxs3c82n-1.png",
+      "nq-2026-07-07-mxs3c8so-2.png",
+      "nq-2026-07-07-mxs3c9io-3.png"
+    ],
+    "notes": "Daily: SMT Reversal\n7h: Asia Reversal\nLTF: Breakout of Intraday Low\n\nTIP: Intraday levels are typically used in a neutral environment where both bullish and bearish frameworks are still valid."
+  },
+  {
     "id": "test-2026-12-17",
     "title": "test",
     "date": "2026-12-17",
