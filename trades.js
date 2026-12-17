@@ -46,20 +46,6 @@ const TRADES = [
     "notes": "test"
   },
   {
-    "id": "example-spy-reclaim",
-    "title": "SPY opening range reclaim",
-    "date": "2026-12-15",
-    "ticker": "SPY",
-    "direction": "Long",
-    "result": "+2.1R",
-    "category": "take",
-    "subsection": "A+ setups",
-    "images": [
-      "images/example-take.svg"
-    ],
-    "notes": "EXAMPLE TRADE — replace me with a real one.\n\nWaited for price to reclaim the opening range high and hold it on a retest. Entry on the retest, stop under the range, target the prior day high.\n\nWhy I'd take it again: I waited for confirmation and didn't chase."
-  },
-  {
     "id": "example-tsla-fomo",
     "title": "TSLA chase after a big green candle",
     "date": "2026-12-12",
