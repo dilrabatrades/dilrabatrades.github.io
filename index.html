@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>dilrabatrades</title>
+<meta name="claude:search" content="A public trading journal that sorts trades into ones the trader would take again and ones they would not, grouped into subsections. Each trade card opens to chart screenshots, notes and share buttons. Dark, chart-style look, like a personal trade log or journal.">
+<meta name="description" content="My trades, sorted into the ones I'd take again and the ones I wouldn't.">
+<!-- Link preview on Twitter/X -->
+<meta property="og:title" content="dilrabatrades">
+<meta property="og:description" content="My trades, sorted into the ones I'd take again and the ones I wouldn't.">
+<meta property="og:image" content="https://dilrabatrades.github.io/preview.png">
+<meta property="og:url" content="https://dilrabatrades.github.io/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://dilrabatrades.github.io/preview.png">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📈</text></svg>">
+<style>
+  :root {
+    --bg: #0d1117; --panel: #161b22; --panel2: #1f2630; --line: #2a323d;
+    --text: #e6edf3; --muted: #8b949e; --green: #2ecc71; --red: #ff5c5c; --accent: #7aa2ff;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text);
+    font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  a { color: var(--accent); }
+  .wrap { max-width: 1100px; margin: 0 auto; padding: 0 18px; }
+  header { padding: 36px 0 18px; }
+  h1 { margin: 0; font-size: 34px; letter-spacing: -0.5px; }
+  .tagline { color: var(--muted); margin: 6px 0 0; }
+  .handle { display: inline-block; margin-top: 10px; font-size: 14px; color: var(--muted); text-decoration: none; }
+  .handle:hover { color: var(--text); }
+
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 10px; }
+  .tab { border: 1px solid var(--line); background: var(--panel); color: var(--text);
+    padding: 9px 16px; border-radius: 999px; cursor: pointer; font-size: 15px; font-weight: 600; text-decoration: none; }
+  .tab .n { color: var(--muted); font-weight: 500; margin-left: 6px; }
+  .tab.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+  .tab.active .n { color: #555; }
+  .tab.take.active { background: var(--green); border-color: var(--green); color: #04220f; }
+  .tab.skip.active { background: var(--red); border-color: var(--red); color: #2a0505; }
+
+  .tools { display: flex; gap: 10px; align-items: center; margin-bottom: 8px; }
+  .search { flex: 1; max-width: 320px; background: var(--panel); border: 1px solid var(--line); color: var(--text);
+    padding: 9px 12px; border-radius: 10px; font-size: 15px; }
+  .copycat { font-size: 13px; color: var(--muted); background: none; border: 1px solid var(--line); border-radius: 10px;
+    padding: 8px 12px; cursor: pointer; }
+  .copycat:hover { color: var(--text); }
+
+  section.cat { margin: 26px 0 8px; }
+  .cat-title { display: flex; align-items: center; gap: 10px; font-size: 22px; margin: 0 0 4px; }
+  .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+  .dot.take { background: var(--green); } .dot.skip { background: var(--red); }
+  .sub-title { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted);
+    margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    cursor: pointer; transition: transform .12s, border-color .12s; text-align: left; color: inherit; padding: 0; font: inherit; }
+  .card:hover { transform: translateY(-2px); border-color: #3a4552; }
+  .thumb { aspect-ratio: 16/10; background: var(--panel2) center/cover no-repeat; border-bottom: 1px solid var(--line); }
+  .thumb.empty { display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 13px; }
+  .card-body { padding: 12px 14px 14px; }
+  .card-title { font-weight: 700; margin: 0 0 6px; }
+  .meta { display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: var(--muted); align-items: center; }
+  .pill { background: var(--panel2); border: 1px solid var(--line); padding: 1px 8px; border-radius: 999px; color: var(--text); }
+  .res { font-weight: 700; }
+  .res.pos { color: var(--green); } .res.neg { color: var(--red); }
+  .empty-msg { color: var(--muted); padding: 30px 0; }
+
+  /* Trade popup */
+  .overlay { position: fixed; inset: 0; background: rgba(0,0,0,.75); display: none; align-items: flex-start;
+    justify-content: center; overflow-y: auto; padding: 30px 14px; z-index: 10; }
+  .overlay.open { display: flex; }
+  .modal { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; max-width: 900px; width: 100%; padding: 22px; position: relative; }
+  .close { position: absolute; top: 12px; right: 14px; background: none; border: 0; color: var(--muted); font-size: 28px; cursor: pointer; line-height: 1; }
+  .close:hover { color: var(--text); }
+  .badge { display: inline-block; font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px; margin-bottom: 8px; }
+  .badge.take { background: rgba(46,204,113,.15); color: var(--green); }
+  .badge.skip { background: rgba(255,92,92,.15); color: var(--red); }
+  .modal h2 { margin: 0 0 8px; font-size: 24px; padding-right: 30px; }
+  .shots { display: grid; gap: 12px; margin: 16px 0; }
+  .shots img { width: 100%; border-radius: 10px; border: 1px solid var(--line); display: block; cursor: zoom-in; }
+  .notes { white-space: pre-wrap; background: var(--panel2); border-radius: 10px; padding: 14px 16px; margin: 0; }
+  .share { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .btn { background: var(--panel2); border: 1px solid var(--line); color: var(--text); padding: 9px 14px;
+    border-radius: 10px; cursor: pointer; font-size: 14px; font-weight: 600; text-decoration: none; }
+  .btn:hover { border-color: #4a5563; }
+  .btn.x { background: #fff; color: #000; border-color: #fff; }
+
+  footer { color: var(--muted); font-size: 13px; padding: 40px 0 30px; text-align: center; }
+  .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg);
+    padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
+  .toast.show { opacity: 1; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1 id="site-name">dilrabatrades</h1>
+    <p class="tagline" id="tagline"></p>
+    <a class="handle" id="handle" target="_blank" rel="noopener" hidden></a>
+  </header>
+
+  <nav class="tabs" id="tabs"></nav>
+  <div class="tools">
+    <input class="search" id="search" type="search" placeholder="Search ticker, setup, notes…">
+    <button class="copycat" id="copy-page" title="Copy a link to this tab">🔗 Copy link to this page</button>
+  </div>
+
+  <main id="list"></main>
+  <footer>Not financial advice. Just my journal.</footer>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal" role="dialog" aria-modal="true">
+    <button class="close" id="close" aria-label="Close">×</button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="trades.js"></script>
+<script>
+(function () {
+  const CATS = {
+    take: { label: "Would take again", short: "Would take again" },
+    skip: { label: "Would NOT take again", short: "Would not take again" },
+  };
+  const trades = (typeof TRADES !== "undefined" ? TRADES : [])
+    .slice()
+    .sort((a, b) => String(b.date || "").localeCompare(String(a.date || "")));
+  const site = typeof SITE !== "undefined" ? SITE : { name: "dilrabatrades" };
+
+  const $ = (id) => document.getElementById(id);
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const baseUrl = () => location.href.split("#")[0];
+
+  // Header
+  document.title = site.name;
+  $("site-name").textContent = site.name;
+  $("tagline").textContent = site.tagline || "";
+  if (site.twitter) {
+    const h = $("handle");
+    h.hidden = false;
+    h.href = "https://x.com/" + encodeURIComponent(site.twitter);
+    h.textContent = "@" + site.twitter + " on X";
+  }
+
+  let currentTab = "all";
+  let query = "";
+
+  function resultClass(r) {
+    const s = String(r || "").trim();
+    if (s.startsWith("-")) return "neg";
+    if (s.startsWith("+") || /^\d/.test(s)) return "pos";
+    return "";
+  }
+
+  function renderTabs() {
+    const count = (c) => trades.filter((t) => t.category === c).length;
+    const tabs = [
+      { key: "all", label: "All trades", n: trades.length },
+      { key: "take", label: CATS.take.short, n: count("take") },
+      { key: "skip", label: CATS.skip.short, n: count("skip") },
+    ];
+    $("tabs").innerHTML = tabs.map((t) =>
+      `<a class="tab ${t.key} ${currentTab === t.key ? "active" : ""}" href="#${t.key}">${esc(t.label)}<span class="n">${t.n}</span></a>`
+    ).join("");
+  }
+
+  function card(t) {
+    const img = (t.images || [])[0];
+    const thumb = img
+      ? `<div class="thumb" style="background-image:url('${esc(encodeURI(img))}')"></div>`
+      : `<div class="thumb empty">No picture</div>`;
+    return `<button class="card" data-id="${esc(t.id)}">
+      ${thumb}
+      <div class="card-body">
+        <p class="card-title">${esc(t.title)}</p>
+        <div class="meta">
+          ${t.ticker ? `<span class="pill">${esc(t.ticker)}</span>` : ""}
+          ${t.direction ? `<span>${esc(t.direction)}</span>` : ""}
+          ${t.date ? `<span>${esc(t.date)}</span>` : ""}
+          ${t.result ? `<span class="res ${resultClass(t.result)}">${esc(t.result)}</span>` : ""}
+        </div>
+      </div>
+    </button>`;
+  }
+
+  function matches(t) {
+    if (!query) return true;
+    const hay = [t.title, t.ticker, t.direction, t.subsection, t.notes, t.date, t.result].join(" ").toLowerCase();
+    return hay.includes(query);
+  }
+
+  function renderCategory(key) {
+    const list = trades.filter((t) => t.category === key && matches(t));
+    let html = `<section class="cat"><h2 class="cat-title"><span class="dot ${key}"></span>${esc(CATS[key].label)}</h2>`;
+    if (!list.length) return html + `<p class="empty-msg">No trades here yet.</p></section>`;
+    // Group by subsection, keeping the order they first appear (newest first).
+    const groups = new Map();
+    list.forEach((t) => {
+      const s = (t.subsection || "").trim();
+      if (!groups.has(s)) groups.set(s, []);
+      groups.get(s).push(t);
+    });
+    // Trades without a subsection go last, under "Other" (only shown if subsections exist).
+    const named = [...groups.keys()].filter((k) => k);
+    const order = named.concat(groups.has("") ? [""] : []);
+    order.forEach((s) => {
+      if (named.length) html += `<h3 class="sub-title">${esc(s || "Other")}</h3>`;
+      html += `<div class="grid">${groups.get(s).map(card).join("")}</div>`;
+    });
+    return html + `</section>`;
+  }
+
+  function renderList() {
+    const keys = currentTab === "all" ? ["take", "skip"] : [currentTab];
+    $("list").innerHTML = keys.map(renderCategory).join("");
+  }
+
+  function openTrade(t) {
+    const c = CATS[t.category] || { label: "" };
+    const link = baseUrl() + "#" + encodeURIComponent(t.id);
+    const tweetText = `${t.title} — ${c.short || ""}`;
+    const shots = (t.images || []).map((src) =>
+      `<a href="${esc(encodeURI(src))}" target="_blank" rel="noopener"><img src="${esc(encodeURI(src))}" alt="${esc(t.title)} chart" loading="lazy"></a>`
+    ).join("");
+    $("modal-content").innerHTML = `
+      <span class="badge ${esc(t.category)}">${esc(c.label)}${t.subsection ? " · " + esc(t.subsection) : ""}</span>
+      <h2>${esc(t.title)}</h2>
+      <div class="meta">
+        ${t.ticker ? `<span class="pill">${esc(t.ticker)}</span>` : ""}
+        ${t.direction ? `<span>${esc(t.direction)}</span>` : ""}
+        ${t.date ? `<span>${esc(t.date)}</span>` : ""}
+        ${t.result ? `<span class="res ${resultClass(t.result)}">${esc(t.result)}</span>` : ""}
+      </div>
+      ${shots ? `<div class="shots">${shots}</div>` : ""}
+      ${t.notes ? `<p class="notes">${esc(t.notes)}</p>` : ""}
+      <div class="share">
+        <button class="btn" id="copy-trade">🔗 Copy link to this trade</button>
+        <a class="btn x" target="_blank" rel="noopener"
+           href="https://x.com/intent/post?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent(link)}">Post on X</a>
+      </div>`;
+    $("copy-trade").onclick = () => copy(link);
+    $("overlay").classList.add("open");
+    document.body.style.overflow = "hidden";
+  }
+
+  function closeTrade() {
+    $("overlay").classList.remove("open");
+    document.body.style.overflow = "";
+  }
+
+  function copy(text) {
+    const done = () => toast("Link copied");
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(text).then(done, () => fallback(text, done));
+    } else fallback(text, done);
+  }
+  function fallback(text, done) {
+    const ta = document.createElement("textarea");
+    ta.value = text; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) { prompt("Copy this link:", text); }
+    ta.remove();
+  }
+  let toastTimer;
+  function toast(msg) {
+    const el = $("toast"); el.textContent = msg; el.classList.add("show");
+    clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 1600);
+  }
+
+  // Routing: #all, #take, #skip, or #<trade-id>
+  function route() {
+    const h = decodeURIComponent(location.hash.slice(1));
+    if (h === "" || h === "all" || h === "take" || h === "skip") {
+      currentTab = h || "all";
+      closeTrade();
+    } else {
+      const t = trades.find((x) => x.id === h);
+      if (t) { currentTab = currentTab || "all"; openTrade(t); }
+    }
+    renderTabs();
+    renderList();
+  }
+
+  $("list").addEventListener("click", (e) => {
+    const c = e.target.closest(".card");
+    if (c) location.hash = encodeURIComponent(c.dataset.id);
+  });
+  function leaveTrade() { location.hash = currentTab; }
+  $("close").onclick = leaveTrade;
+  $("overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") leaveTrade(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("overlay").classList.contains("open")) leaveTrade(); });
+  $("search").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); renderList(); });
+  $("copy-page").onclick = () => copy(baseUrl() + "#" + currentTab);
+
+  window.addEventListener("hashchange", route);
+  route();
+})();
+</script>
+</body>
+</html>
