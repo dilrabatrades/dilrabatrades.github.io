@@ -96,6 +96,19 @@
   .btn.x { background: #fff; color: #000; border-color: #fff; }
 
   footer { color: var(--muted); font-size: 13px; padding: 40px 0 30px; text-align: center; }
+  .lightbox { position: fixed; inset: 0; background: rgba(0,0,0,.92); z-index: 30; display: none;
+    align-items: center; justify-content: center; padding: 56px 64px 24px; }
+  .lightbox.open { display: flex; }
+  .lightbox img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 8px; }
+  .lb-top { position: absolute; top: 0; left: 0; right: 0; display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 16px; color: var(--muted); font-weight: 700; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; }
+  .lb-btn { background: rgba(255,255,255,.1); border: 0; color: #fff; width: 44px; height: 44px; border-radius: 50%;
+    font-size: 26px; line-height: 1; cursor: pointer; }
+  .lb-btn:hover { background: rgba(255,255,255,.2); }
+  .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); }
+  #lb-prev { left: 12px; } #lb-next { right: 12px; }
+  @media (max-width: 600px) { .lightbox { padding: 56px 8px 16px; } .lb-nav { top: auto; bottom: 16px; transform: none; } }
+  .shots img { cursor: zoom-in; }
   .toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--text); color: var(--bg);
     padding: 8px 16px; border-radius: 999px; font-weight: 600; font-size: 14px; opacity: 0; transition: opacity .2s; pointer-events: none; z-index: 20; }
   .toast.show { opacity: 1; }
@@ -126,6 +139,12 @@
   </div>
 </div>
 <div class="toast" id="toast"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Picture viewer">
+  <div class="lb-top"><span id="lb-label"></span><button class="lb-btn" id="lb-close" aria-label="Close picture">×</button></div>
+  <button class="lb-btn lb-nav" id="lb-prev" aria-label="Previous picture">‹</button>
+  <img id="lb-img" alt="">
+  <button class="lb-btn lb-nav" id="lb-next" aria-label="Next picture">›</button>
+</div>
 
 <script src="trades.js"></script>
 <script>
@@ -260,7 +279,7 @@
     const shots = groups.map(([label, imgs]) =>
       `<div class="tfcol">${label ? `<h3 class="tf">${esc(label)}</h3>` : ""}` +
       imgs.map((src) =>
-        `<a href="${esc(encodeURI(src))}" target="_blank" rel="noopener"><img src="${esc(encodeURI(src))}" alt="${esc(t.title)} ${esc(label)} chart" loading="lazy"></a>`
+        `<a href="${esc(encodeURI(src))}" target="_blank" rel="noopener" data-lb="${esc(src)}" data-label="${esc(label)}"><img src="${esc(encodeURI(src))}" alt="${esc(t.title)} ${esc(label)} chart" loading="lazy"></a>`
       ).join("") + `</div>`).join("");
     $("modal-content").innerHTML = `
       <span class="badge ${esc(t.category)}">${esc(c.label)}${t.subsection ? " · " + esc(t.subsection) : ""}</span>
@@ -284,6 +303,7 @@
   }
 
   function closeTrade() {
+    closeLb();
     $("overlay").classList.remove("open");
     document.body.style.overflow = "";
   }
@@ -329,7 +349,38 @@
   function leaveTrade() { location.hash = currentTab; }
   $("close").onclick = leaveTrade;
   $("overlay").addEventListener("click", (e) => { if (e.target.id === "overlay") leaveTrade(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape" && $("overlay").classList.contains("open")) leaveTrade(); });
+  // Picture viewer: click a chart to see it big, arrows to flip through.
+  let lbList = [], lbIndex = 0;
+  function showLb() {
+    const it = lbList[lbIndex];
+    $("lb-img").src = encodeURI(it.src);
+    $("lb-label").textContent = it.label + (lbList.length > 1 ? `  ${lbIndex + 1} / ${lbList.length}` : "");
+    $("lb-prev").hidden = $("lb-next").hidden = lbList.length < 2;
+  }
+  function stepLb(d) { lbIndex = (lbIndex + d + lbList.length) % lbList.length; showLb(); }
+  const lbOpen = () => $("lightbox").classList.contains("open");
+  function closeLb() { $("lightbox").classList.remove("open"); }
+  $("modal-content").addEventListener("click", (e) => {
+    const a = e.target.closest("[data-lb]");
+    if (!a || e.ctrlKey || e.metaKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    lbList = [...$("modal-content").querySelectorAll("[data-lb]")].map((x) => ({ src: x.dataset.lb, label: x.dataset.label }));
+    lbIndex = Math.max(0, lbList.findIndex((x) => x.src === a.dataset.lb));
+    showLb(); $("lightbox").classList.add("open");
+  });
+  $("lb-close").onclick = closeLb;
+  $("lb-prev").onclick = () => stepLb(-1);
+  $("lb-next").onclick = () => stepLb(1);
+  $("lightbox").addEventListener("click", (e) => { if (e.target.id === "lightbox") closeLb(); });
+  document.addEventListener("keydown", (e) => {
+    if (lbOpen()) {
+      if (e.key === "Escape") closeLb();
+      else if (e.key === "ArrowLeft") stepLb(-1);
+      else if (e.key === "ArrowRight") stepLb(1);
+      return;
+    }
+    if (e.key === "Escape" && $("overlay").classList.contains("open")) leaveTrade();
+  });
   $("search").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); renderList(); });
   $("copy-page").onclick = () => copy(baseUrl() + "#" + currentTab);
 
