@@ -108,7 +108,7 @@
   </div>
 
   <main id="list"></main>
-  <footer>Not financial advice. Just my journal.</footer>
+  <footer>Not financial advice. Just my journal.<span id="owner-link" hidden> · <a href="add.html">+ Add a trade</a></span></footer>
 </div>
 
 <div class="overlay" id="overlay">
@@ -296,6 +296,7 @@
   $("search").addEventListener("input", (e) => { query = e.target.value.trim().toLowerCase(); renderList(); });
   $("copy-page").onclick = () => copy(baseUrl() + "#" + currentTab);
 
+  try { if (localStorage.getItem("dt_token")) $("owner-link").hidden = false; } catch (e) {}
   window.addEventListener("hashchange", route);
   route();
 })();

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Add a trade · dilrabatrades</title>
+<meta name="robots" content="noindex">
+<style>
+  :root { --bg:#0d1117; --panel:#161b22; --panel2:#1f2630; --line:#2a323d; --text:#e6edf3; --muted:#8b949e;
+    --green:#2ecc71; --red:#ff5c5c; --accent:#7aa2ff; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--bg); color:var(--text);
+    font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; }
+  a { color:var(--accent); }
+  .wrap { max-width:820px; margin:0 auto; padding:28px 18px 60px; }
+  h1 { margin:0 0 4px; font-size:28px; }
+  h2 { font-size:20px; margin:0 0 14px; }
+  .muted { color:var(--muted); }
+  .panel { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:20px; margin-top:18px; }
+  label { display:block; font-weight:600; font-size:14px; margin:14px 0 6px; }
+  label .muted { font-weight:400; }
+  input[type=text], input[type=password], input[type=date], select, textarea {
+    width:100%; background:var(--panel2); border:1px solid var(--line); color:var(--text);
+    padding:10px 12px; border-radius:10px; font:inherit; }
+  textarea { min-height:200px; resize:vertical; }
+  input:focus, select:focus, textarea:focus, button:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+  .row { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:0 14px; }
+  .choice { display:flex; gap:10px; flex-wrap:wrap; }
+  .choice label { margin:0; font-weight:600; cursor:pointer; border:1px solid var(--line); background:var(--panel2);
+    padding:10px 16px; border-radius:999px; display:flex; gap:8px; align-items:center; }
+  .choice input { accent-color:var(--accent); }
+  .choice label.take:has(input:checked) { background:var(--green); color:#04220f; border-color:var(--green); }
+  .choice label.skip:has(input:checked) { background:var(--red); color:#2a0505; border-color:var(--red); }
+  .drop { border:2px dashed var(--line); border-radius:12px; padding:22px; text-align:center; color:var(--muted); cursor:pointer; }
+  .drop.over { border-color:var(--accent); color:var(--text); }
+  .pics { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:10px; }
+  .pic { position:relative; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel2); }
+  .pic img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+  .pic button { position:absolute; top:6px; right:6px; background:rgba(0,0,0,.7); color:#fff; border:0; border-radius:999px;
+    width:28px; height:28px; cursor:pointer; font-size:16px; }
+  .btn { background:var(--panel2); border:1px solid var(--line); color:var(--text); padding:11px 18px; border-radius:10px;
+    cursor:pointer; font:inherit; font-weight:700; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); color:#071127; }
+  .btn.danger { color:var(--red); }
+  .btn:disabled { opacity:.5; cursor:wait; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:20px; align-items:center; }
+  .status { margin-top:14px; padding:12px 14px; border-radius:10px; display:none; white-space:pre-wrap; }
+  .status.show { display:block; }
+  .status.ok { background:rgba(46,204,113,.12); color:var(--green); }
+  .status.err { background:rgba(255,92,92,.12); color:var(--red); }
+  .status.work { background:var(--panel2); color:var(--text); }
+  .list { display:grid; gap:8px; }
+  .item { display:flex; align-items:center; gap:12px; background:var(--panel2); border:1px solid var(--line); border-radius:10px; padding:10px 12px; }
+  .item .t { flex:1; min-width:0; }
+  .item .t b { display:block; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .dot { width:10px; height:10px; border-radius:50%; flex:none; }
+  .dot.take { background:var(--green); } .dot.skip { background:var(--red); }
+  .small { font-size:13px; }
+  details summary { cursor:pointer; color:var(--muted); }
+  ol { padding-left:20px; } li { margin:4px 0; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Add a trade</h1>
+  <p class="muted">Only you can save here, because it needs your secret key. <a href="./">← Back to the site</a></p>
+
+  <!-- One-time setup -->
+  <section class="panel" id="setup" hidden>
+    <h2>One-time setup on this device</h2>
+    <p class="muted small">Paste the GitHub key you made. It stays in this browser only and is never shown on your site.</p>
+    <details>
+      <summary>How do I get the key? (2 minutes)</summary>
+      <ol class="small">
+        <li>Open <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens/new</a> (sign in if asked).</li>
+        <li>Token name: <b>dilrabatrades editor</b>. Expiration: pick the longest option.</li>
+        <li>Repository access: <b>Only select repositories</b>, then choose <b>dilrabatrades.github.io</b>.</li>
+        <li>Permissions: open <b>Repository permissions</b>, find <b>Contents</b>, and set it to <b>Read and write</b>.</li>
+        <li>Click <b>Generate token</b>, copy it (it starts with <code>github_pat_</code>), and paste it below.</li>
+      </ol>
+    </details>
+    <div class="row">
+      <div><label for="owner">GitHub username</label><input type="text" id="owner" autocomplete="off"></div>
+      <div><label for="repo">Repository</label><input type="text" id="repo" autocomplete="off"></div>
+    </div>
+    <label for="token">GitHub key</label>
+    <input type="password" id="token" autocomplete="off" placeholder="github_pat_…">
+    <div class="actions"><button class="btn primary" id="save-setup">Save and continue</button></div>
+    <div class="status" id="setup-status"></div>
+  </section>
+
+  <!-- Trade form -->
+  <section class="panel" id="editor" hidden>
+    <h2 id="form-title">New trade</h2>
+    <label>Category</label>
+    <div class="choice">
+      <label class="take"><input type="radio" name="category" value="take" checked> Would take again</label>
+      <label class="skip"><input type="radio" name="category" value="skip"> Would NOT take again</label>
+    </div>
+
+    <label for="title">Title</label>
+    <input type="text" id="title" placeholder="e.g. NVDA breakout over yesterday's high">
+
+    <div class="row">
+      <div><label for="ticker">Ticker</label><input type="text" id="ticker" placeholder="NVDA"></div>
+      <div><label for="date">Date</label><input type="date" id="date"></div>
+      <div><label for="direction">Direction</label>
+        <select id="direction"><option>Long</option><option>Short</option><option value="">—</option></select></div>
+      <div><label for="result">Result <span class="muted">(optional)</span></label><input type="text" id="result" placeholder="+2R or -$150"></div>
+    </div>
+
+    <label for="subsection">Subsection <span class="muted">(optional: pick one or type a new one)</span></label>
+    <input type="text" id="subsection" list="subs" placeholder="e.g. Breakouts, FOMO">
+    <datalist id="subs"></datalist>
+
+    <label>Pictures <span class="muted">(drop, pick, or paste a screenshot with Ctrl+V)</span></label>
+    <div class="drop" id="drop">Click to choose pictures, drag them here, or press Ctrl+V to paste a screenshot</div>
+    <input type="file" id="files" accept="image/*" multiple hidden>
+    <div class="pics" id="pics"></div>
+
+    <label for="notes">Context / notes</label>
+    <textarea id="notes" placeholder="What was the setup? Why did you take it? What happened? Would you take it again, and why?"></textarea>
+
+    <div class="actions">
+      <button class="btn primary" id="publish">Publish trade</button>
+      <button class="btn" id="cancel-edit" hidden>Cancel editing</button>
+    </div>
+    <div class="status" id="status"></div>
+  </section>
+
+  <!-- Existing trades -->
+  <section class="panel" id="existing" hidden>
+    <h2>Your trades</h2>
+    <div class="list" id="list"></div>
+  </section>
+
+  <p class="small muted" style="margin-top:24px" id="device-line" hidden>
+    Set up on this device. <a href="#" id="forget">Remove my key from this browser</a>
+  </p>
+</div>
+
+<script>
+{
+  const HEADER = `/* =====================================================================
+   dilrabatrades — YOUR TRADES LIVE HERE
+   Easiest way to add or edit trades: go to dilrabatrades.github.io/add.html
+   You can also edit this file by hand on GitHub:
+     - category must be "take" (Would take again) or "skip" (Would NOT take again)
+     - subsection is any group name you like, or "" for none
+     - images are file names in the main folder, e.g. ["nvda.png"]
+     - in notes, \\n means a new line
+   ===================================================================== */
+
+`;
+  const $ = (id) => document.getElementById(id);
+  const store = {
+    get(k) { try { return localStorage.getItem("dt_" + k) || ""; } catch (e) { return ""; } },
+    set(k, v) { try { localStorage.setItem("dt_" + k, v); } catch (e) {} },
+    del(k) { try { localStorage.removeItem("dt_" + k); } catch (e) {} },
+  };
+  const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) =>
+    ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+  // Guess owner/repo from the address, e.g. dilrabatrades.github.io
+  const hostUser = location.hostname.endsWith(".github.io") ? location.hostname.split(".")[0] : "dilrabatrades";
+  let cfg = {
+    owner: store.get("owner") || hostUser,
+    repo: store.get("repo") || hostUser + ".github.io",
+    token: store.get("token"),
+  };
+
+  let data = { SITE: null, TRADES: [], sha: null };
+  let pics = [];          // {kind:"existing", name} or {kind:"new", name, b64, url}
+  let editingId = null;
+
+  // ---------- GitHub API ----------
+  async function gh(path, opts = {}) {
+    const res = await fetch(`https://api.github.com/repos/${cfg.owner}/${cfg.repo}/${path}`, {
+      ...opts,
+      headers: { Authorization: "Bearer " + cfg.token, Accept: "application/vnd.github+json",
+        "X-GitHub-Api-Version": "2022-11-28", ...(opts.headers || {}) },
+      cache: "no-store",
+    });
+    if (!res.ok) {
+      let msg = res.status + " " + res.statusText;
+      try { msg += ": " + (await res.json()).message; } catch (e) {}
+      const err = new Error(msg); err.status = res.status; throw err;
+    }
+    return res.status === 204 ? null : res.json();
+  }
+  const b64ToText = (b64) => new TextDecoder().decode(Uint8Array.from(atob(b64.replace(/\s/g, "")), (c) => c.charCodeAt(0)));
+  const textToB64 = (txt) => { const b = new TextEncoder().encode(txt); let s = ""; b.forEach((x) => (s += String.fromCharCode(x))); return btoa(s); };
+
+  async function loadTrades() {
+    const f = await gh("contents/trades.js?ref=main&t=" + Date.now());
+    const src = b64ToText(f.content);
+    const out = new Function(src + "\n;return { SITE: typeof SITE !== 'undefined' ? SITE : null, TRADES: typeof TRADES !== 'undefined' ? TRADES : [] };")();
+    data = { SITE: out.SITE, TRADES: out.TRADES, sha: f.sha };
+  }
+
+  function buildFile(site, trades) {
+    return HEADER +
+      "const SITE = " + JSON.stringify(site || { name: "dilrabatrades", tagline: "", twitter: "" }, null, 2) + ";\n\n" +
+      "const TRADES = " + JSON.stringify(trades, null, 2) + ";\n";
+  }
+
+  async function saveTrades(trades, message) {
+    const content = buildFile(data.SITE, trades);
+    const r = await gh("contents/trades.js", { method: "PUT",
+      body: JSON.stringify({ message, content: textToB64(content), sha: data.sha, branch: "main" }) });
+    data.TRADES = trades; data.sha = r.content.sha;
+  }
+
+  async function uploadImage(name, b64) {
+    await gh("contents/" + encodeURIComponent(name), { method: "PUT",
+      body: JSON.stringify({ message: "Add picture " + name, content: b64, branch: "main" }) });
+  }
+
+  // ---------- Pictures ----------
+  function readFile(file) {
+    return new Promise((resolve, reject) => {
+      const big = file.size > 1500000 && /image\/(png|jpeg|webp)/.test(file.type);
+      const fr = new FileReader();
+      fr.onerror = reject;
+      fr.onload = () => {
+        if (!big) return resolve({ url: fr.result, ext: (file.type.split("/")[1] || "png").replace("jpeg", "jpg").replace("svg+xml", "svg") });
+        // Shrink very large screenshots so the site stays fast.
+        const img = new Image();
+        img.onload = () => {
+          const scale = Math.min(1, 2400 / img.width);
+          const c = document.createElement("canvas");
+          c.width = Math.round(img.width * scale); c.height = Math.round(img.height * scale);
+          c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+          resolve({ url: c.toDataURL("image/jpeg", 0.88), ext: "jpg" });
+        };
+        img.onerror = reject;
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  async function addFiles(files) {
+    for (const f of files) {
+      if (!f.type.startsWith("image/")) continue;
+      const r = await readFile(f);
+      pics.push({ kind: "new", url: r.url, ext: r.ext, b64: r.url.split(",")[1] });
+    }
+    renderPics();
+  }
+  function renderPics() {
+    const base = location.href.replace(/[^/]*$/, "");
+    $("pics").innerHTML = pics.map((p, i) =>
+      `<div class="pic"><img src="${esc(p.kind === "new" ? p.url : base + encodeURI(p.name))}" alt="">
+        <button type="button" data-i="${i}" aria-label="Remove picture">×</button></div>`).join("");
+  }
+  $("pics").addEventListener("click", (e) => {
+    const b = e.target.closest("button[data-i]");
+    if (b) { pics.splice(+b.dataset.i, 1); renderPics(); }
+  });
+  $("drop").onclick = () => $("files").click();
+  $("files").onchange = (e) => { addFiles([...e.target.files]); e.target.value = ""; };
+  $("drop").addEventListener("dragover", (e) => { e.preventDefault(); $("drop").classList.add("over"); });
+  $("drop").addEventListener("dragleave", () => $("drop").classList.remove("over"));
+  $("drop").addEventListener("drop", (e) => { e.preventDefault(); $("drop").classList.remove("over"); addFiles([...e.dataTransfer.files]); });
+  document.addEventListener("paste", (e) => {
+    if ($("editor").hidden) return;
+    const files = [...(e.clipboardData?.items || [])].filter((i) => i.type.startsWith("image/")).map((i) => i.getAsFile());
+    if (files.length) { e.preventDefault(); addFiles(files); }
+  });
+
+  // ---------- Form ----------
+  const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+  const slug = (s) => String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 50) || "trade";
+  const category = () => document.querySelector("input[name=category]:checked").value;
+
+  function resetForm() {
+    editingId = null; pics = [];
+    ["title", "ticker", "result", "subsection", "notes"].forEach((id) => ($(id).value = ""));
+    $("date").value = today(); $("direction").value = "Long";
+    document.querySelector("input[name=category][value=take]").checked = true;
+    $("form-title").textContent = "New trade"; $("publish").textContent = "Publish trade";
+    $("cancel-edit").hidden = true;
+    renderPics();
+  }
+
+  function fillForm(t) {
+    editingId = t.id;
+    $("title").value = t.title || ""; $("ticker").value = t.ticker || ""; $("date").value = t.date || "";
+    $("direction").value = t.direction || ""; $("result").value = t.result || "";
+    $("subsection").value = t.subsection || ""; $("notes").value = t.notes || "";
+    const r = document.querySelector(`input[name=category][value=${t.category === "skip" ? "skip" : "take"}]`); r.checked = true;
+    pics = (t.images || []).map((name) => ({ kind: "existing", name }));
+    $("form-title").textContent = "Editing: " + (t.title || t.id); $("publish").textContent = "Save changes";
+    $("cancel-edit").hidden = false;
+    renderPics();
+    $("editor").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function status(el, kind, msg) { const s = $(el); s.className = "status show " + kind; s.textContent = msg; }
+
+  function renderList() {
+    $("subs").innerHTML = [...new Set(data.TRADES.map((t) => (t.subsection || "").trim()).filter(Boolean))]
+      .map((s) => `<option value="${esc(s)}">`).join("");
+    $("existing").hidden = false;
+    $("list").innerHTML = data.TRADES.length ? data.TRADES.map((t) => `
+      <div class="item"><span class="dot ${t.category === "skip" ? "skip" : "take"}"></span>
+        <div class="t"><b>${esc(t.title || t.id)}</b><span class="small muted">${esc([t.ticker, t.date, t.subsection].filter(Boolean).join(" · "))}</span></div>
+        <button class="btn small" data-edit="${esc(t.id)}">Edit</button>
+        <button class="btn small danger" data-del="${esc(t.id)}">Delete</button></div>`).join("")
+      : `<p class="muted">No trades yet.</p>`;
+  }
+  $("list").addEventListener("click", async (e) => {
+    const ed = e.target.closest("[data-edit]"), del = e.target.closest("[data-del]");
+    if (ed) { const t = data.TRADES.find((x) => x.id === ed.dataset.edit); if (t) fillForm(t); }
+    if (del) {
+      const t = data.TRADES.find((x) => x.id === del.dataset.del);
+      if (!t) return;
+      if (del.dataset.sure !== "1") { del.dataset.sure = "1"; del.textContent = "Click again to delete"; return; }
+      try {
+        status("status", "work", "Deleting…");
+        await loadTrades();
+        await saveTrades(data.TRADES.filter((x) => x.id !== t.id), "Delete trade: " + (t.title || t.id));
+        if (editingId === t.id) resetForm();
+        renderList();
+        status("status", "ok", "Deleted. Your site updates in about a minute.");
+      } catch (err) { status("status", "err", friendly(err)); }
+    }
+  });
+
+  $("cancel-edit").onclick = () => { resetForm(); $("status").className = "status"; };
+
+  $("publish").onclick = async () => {
+    const title = $("title").value.trim();
+    if (!title) { status("status", "err", "Give the trade a title first."); $("title").focus(); return; }
+    const btn = $("publish"); btn.disabled = true;
+    try {
+      status("status", "work", "Saving…");
+      await loadTrades(); // get the newest copy so nothing gets overwritten
+      const date = $("date").value || today();
+      let id = editingId;
+      if (!id) {
+        const base = slug(title + " " + date);
+        id = base; let n = 2;
+        while (data.TRADES.some((t) => t.id === id)) id = base + "-" + n++;
+      }
+      const images = [];
+      for (let i = 0; i < pics.length; i++) {
+        const p = pics[i];
+        if (p.kind === "existing") { images.push(p.name); continue; }
+        const name = `${id}-${Date.now().toString(36)}-${i + 1}.${p.ext}`;
+        status("status", "work", `Uploading picture ${i + 1} of ${pics.length}…`);
+        await uploadImage(name, p.b64);
+        p.kind = "existing"; p.name = name; // don't upload twice if saving fails later
+        images.push(name);
+      }
+      const trade = {
+        id, title, date, ticker: $("ticker").value.trim().toUpperCase(), direction: $("direction").value,
+        result: $("result").value.trim(), category: category(), subsection: $("subsection").value.trim(),
+        images, notes: $("notes").value.replace(/\r\n/g, "\n").trim(),
+      };
+      status("status", "work", "Saving the trade…");
+      const list = editingId
+        ? data.TRADES.map((t) => (t.id === editingId ? trade : t))
+        : [trade, ...data.TRADES];
+      await saveTrades(list, (editingId ? "Edit trade: " : "Add trade: ") + title);
+      const link = location.href.replace(/[^/]*$/, "") + "#" + id;
+      resetForm(); renderList();
+      status("status", "ok", `Saved! Your site updates in about a minute.\nShare link: ${link}`);
+    } catch (err) {
+      status("status", "err", friendly(err));
+    } finally { btn.disabled = false; }
+  };
+
+  function friendly(err) {
+    if (err.status === 401) return "GitHub didn't accept your key. It may have expired. Click \"Remove my key\" at the bottom and paste a new one.";
+    if (err.status === 403) return "Your key can't save. When you made it, make sure Contents is set to \"Read and write\" for dilrabatrades.github.io.";
+    if (err.status === 404) return "Couldn't find your repository or trades.js. Check the GitHub username and repository name.";
+    if (err.status === 409) return "Something changed at the same time. Press the button again.";
+    if (err.status === 422) return "GitHub rejected the save. Try again in a moment. (" + err.message + ")";
+    return "Something went wrong: " + err.message;
+  }
+
+  // ---------- Setup ----------
+  $("owner").value = cfg.owner; $("repo").value = cfg.repo;
+  $("save-setup").onclick = async () => {
+    cfg = { owner: $("owner").value.trim(), repo: $("repo").value.trim(), token: $("token").value.trim() };
+    if (!cfg.token) { status("setup-status", "err", "Paste your GitHub key first."); return; }
+    try {
+      status("setup-status", "work", "Checking your key…");
+      await loadTrades();
+      store.set("owner", cfg.owner); store.set("repo", cfg.repo); store.set("token", cfg.token);
+      $("token").value = "";
+      $("setup").hidden = true; showEditor();
+    } catch (err) { status("setup-status", "err", friendly(err)); }
+  };
+  $("forget").onclick = (e) => {
+    e.preventDefault(); store.del("token"); cfg.token = "";
+    $("editor").hidden = true; $("existing").hidden = true; $("device-line").hidden = true; $("setup").hidden = false;
+  };
+
+  function showEditor() {
+    $("editor").hidden = false; $("device-line").hidden = false;
+    resetForm(); renderList();
+  }
+
+  (async () => {
+    if (!cfg.token) { $("setup").hidden = false; return; }
+    try { await loadTrades(); showEditor(); }
+    catch (err) { $("setup").hidden = false; status("setup-status", "err", friendly(err)); }
+  })();
+}
+</script>
+</body>
+</html>
