@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "es-2026-07-10",
+    "title": "ES",
+    "date": "2026-07-10",
+    "ticker": "ES",
+    "direction": "Long",
+    "result": "-1R",
+    "category": "take",
+    "subsection": "9:30am Continuation",
+    "charts": {
+      "Daily": [
+        "es-2026-07-10-daily-mxs4ws70-1.png"
+      ],
+      "7h": [
+        "es-2026-07-10-7h-mxs4wt6s-1.png"
+      ],
+      "LTF": [
+        "es-2026-07-10-ltf-mxs4wu0x-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: One-sided bullish framework\n7h: London Reversal\nLTF: 5m continuation entry supported by the open volatility\n\nThis trade was taken on the leading pair. A bullish framework + London reversal profile + NY open volatility is something I would take again. The large wick was Trump news."
+  },
+  {
     "id": "es-2026-07-09",
     "title": "ES",
     "date": "2026-07-09",
