@@ -50,6 +50,11 @@
   .cat-title { display: flex; align-items: center; gap: 10px; font-size: 22px; margin: 0 0 4px; }
   .dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
   .dot.take { background: var(--green); } .dot.skip { background: var(--red); }
+  .fold { all: unset; cursor: pointer; display: flex; align-items: center; gap: 10px; width: 100%; }
+  .fold:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  .caret { display: inline-block; transition: transform .15s; color: var(--muted); font-size: .8em; width: 1em; }
+  .caret.open { transform: rotate(90deg); }
+  .count { color: var(--muted); font-weight: 500; font-size: .75em; }
   .sub-title { font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted);
     margin: 18px 0 10px; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
 
@@ -203,9 +208,22 @@
     return hay.includes(query);
   }
 
+  // Open/closed sections, remembered in this browser.
+  let collapsed = new Set();
+  try { collapsed = new Set(JSON.parse(localStorage.getItem("dt_collapsed") || "[]")); } catch (e) {}
+  function toggle(key) {
+    collapsed.has(key) ? collapsed.delete(key) : collapsed.add(key);
+    try { localStorage.setItem("dt_collapsed", JSON.stringify([...collapsed])); } catch (e) {}
+    renderList();
+  }
+  const caret = (open) => `<span class="caret ${open ? "open" : ""}" aria-hidden="true">▸</span>`;
+
   function renderCategory(key) {
     const list = trades.filter((t) => t.category === key && matches(t));
-    let html = `<section class="cat"><h2 class="cat-title"><span class="dot ${key}"></span>${esc(CATS[key].label)}</h2>`;
+    const open = !collapsed.has(key);
+    let html = `<section class="cat"><h2 class="cat-title"><button class="fold" data-fold="${esc(key)}" aria-expanded="${open}">
+      ${caret(open)}<span class="dot ${key}"></span>${esc(CATS[key].label)}<span class="count">${list.length}</span></button></h2>`;
+    if (!open) return html + `</section>`;
     if (!list.length) return html + `<p class="empty-msg">No trades here yet.</p></section>`;
     // Group by subsection, keeping the order they first appear (newest first).
     const groups = new Map();
@@ -218,8 +236,11 @@
     const named = [...groups.keys()].filter((k) => k);
     const order = named.concat(groups.has("") ? [""] : []);
     order.forEach((s) => {
-      if (named.length) html += `<h3 class="sub-title">${esc(s || "Other")}</h3>`;
-      html += `<div class="grid">${groups.get(s).map(card).join("")}</div>`;
+      const fk = key + "::" + (s || "Other");
+      const subOpen = !collapsed.has(fk);
+      if (named.length) html += `<h3 class="sub-title"><button class="fold" data-fold="${esc(fk)}" aria-expanded="${subOpen}">
+        ${caret(subOpen)}${esc(s || "Other")}<span class="count">${groups.get(s).length}</span></button></h3>`;
+      if (!named.length || subOpen) html += `<div class="grid">${groups.get(s).map(card).join("")}</div>`;
     });
     return html + `</section>`;
   }
@@ -297,6 +318,8 @@
   }
 
   $("list").addEventListener("click", (e) => {
+    const f = e.target.closest("[data-fold]");
+    if (f) { toggle(f.dataset.fold); return; }
     const c = e.target.closest(".card");
     if (c) location.hash = encodeURIComponent(c.dataset.id);
   });
