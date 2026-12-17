@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-07-22",
+    "title": "NQ",
+    "date": "2026-07-22",
+    "ticker": "NQ",
+    "direction": "Long",
+    "result": "BE",
+    "category": "skip",
+    "subsection": "9:30am Continuation",
+    "charts": {
+      "Daily": [
+        "nq-2026-07-22-daily-mxs5krj0-1.png"
+      ],
+      "7h": [
+        "nq-2026-07-22-7h-mxs5ksf6-1.png"
+      ],
+      "LTF": [
+        "nq-2026-07-22-ltf-mxs5kt97-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: One-sided bullish framework\n7h: NY Reversal Profile\nLTF: 2m continuation entry with support of NY open\n\nEntirely an emotional trade. I dropped down to the 2m, which I rarely take entries on, because I realized I was wrong.\n\nI was actually bearish heading into this day due to Asia + London dumping, and I failed to re-adjust and switch my bias, aka married to my bias. I panicked and dropped down to an even lower timeframe to find a continuation entry."
+  },
+  {
     "id": "nq-2026-07-16",
     "title": "NQ",
     "date": "2026-07-16",
