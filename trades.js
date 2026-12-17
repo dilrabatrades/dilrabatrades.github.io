@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-07-24",
+    "title": "NQ",
+    "date": "2026-07-24",
+    "ticker": "NQ",
+    "direction": "Short",
+    "result": "+2R",
+    "category": "take",
+    "subsection": "9:30am Continuation",
+    "charts": {
+      "Daily": [
+        "nq-2026-07-24-daily-mxs5po4i-1.png"
+      ],
+      "7h": [
+        "nq-2026-07-24-7h-mxs5poyq-1.png"
+      ],
+      "LTF": [
+        "nq-2026-07-24-ltf-mxs5pq7t-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: One-sided bearish framework\n7h: SMT of London Reversal Profile\nLTF: 5m continuation entry with support of NY open\n\nSuper standard framework with the support of NY open immediately."
+  },
+  {
     "id": "nq-2026-07-22",
     "title": "NQ",
     "date": "2026-07-22",
