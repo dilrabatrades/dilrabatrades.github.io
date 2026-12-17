@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-07-16",
+    "title": "NQ",
+    "date": "2026-07-16",
+    "ticker": "NQ",
+    "direction": "Long",
+    "result": "+2R",
+    "category": "take",
+    "subsection": "9:30am Continuation",
+    "charts": {
+      "Daily": [
+        "nq-2026-07-16-daily-mxs581b3-1.png"
+      ],
+      "7h": [
+        "nq-2026-07-16-7h-mxs5823q-1.png"
+      ],
+      "LTF": [
+        "nq-2026-07-16-ltf-mxs5830l-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: SMT Reversal\n7h: London Reversal\nLTF: 4m retest of OB continuation entry\n\nI rarely take retest entries, but the opportunity to secure 2R was provided upon the retest, so I took it."
+  },
+  {
     "id": "es-2026-07-10",
     "title": "ES",
     "date": "2026-07-10",
