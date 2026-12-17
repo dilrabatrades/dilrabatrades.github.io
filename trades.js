@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "es-2026-07-09",
+    "title": "ES",
+    "date": "2026-07-09",
+    "ticker": "ES",
+    "direction": "Long",
+    "result": "-1R",
+    "category": "take",
+    "subsection": "9:30am Continuation",
+    "charts": {
+      "Daily": [
+        "es-2026-07-09-daily-mxs4nfy4-1.png"
+      ],
+      "7h": [
+        "es-2026-07-09-7h-mxs4ngos-1.png"
+      ],
+      "LTF": [
+        "es-2026-07-09-ltf-mxs4nhqm-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: One-sided bullish framework\n7h: Asia Reversal Profile\nLTF: 3m continuation entry supported by the NY open volatility\n\nThe only thing that I would point out is that I willingly took this on the lagging asset, but the framework is something I would take again."
+  },
+  {
     "id": "es-2026-07-08",
     "title": "ES",
     "date": "2026-07-08",
