@@ -37,19 +37,5 @@ const TRADES = [
     },
     "images": [],
     "notes": "Daily: SMT Reversal\n7h: Asia Reversal\nLTF: Breakout of Intraday Low\n\nTIP: Intraday levels are typically used in a neutral environment where both bullish and bearish frameworks are still valid."
-  },
-  {
-    "id": "nq-2026-12-17",
-    "title": "NQ",
-    "date": "2026-12-17",
-    "ticker": "NQ",
-    "direction": "Long",
-    "result": "+2.5",
-    "category": "take",
-    "subsection": "Premarket",
-    "images": [
-      "nq-2026-12-17-mxs2s8lb-1.png"
-    ],
-    "notes": "test"
   }
 ];
