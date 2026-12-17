@@ -20,7 +20,7 @@ const TRADES = [
     "title": "NQ",
     "date": "2026-07-16",
     "ticker": "NQ",
-    "direction": "Long",
+    "direction": "Short",
     "result": "+2R",
     "category": "take",
     "subsection": "9:30am Continuation",
