@@ -26,13 +26,16 @@ const TRADES = [
     "subsection": "Breakout",
     "charts": {
       "Daily": [
-        "nq-2026-07-07-daily-mxs3sal9-1.png"
+        "nq-2026-07-07-daily-mxs3sal9-1.png",
+        "nq-2026-07-07-daily-mxs3sz6p-2.png"
       ],
       "7h": [
-        "nq-2026-07-07-7h-mxs3kgko-1.png"
+        "nq-2026-07-07-7h-mxs3kgko-1.png",
+        "nq-2026-07-07-7h-mxs3t021-2.png"
       ],
       "LTF": [
-        "nq-2026-07-07-ltf-mxs3khci-1.png"
+        "nq-2026-07-07-ltf-mxs3khci-1.png",
+        "nq-2026-07-07-ltf-mxs3t0uo-2.png"
       ]
     },
     "images": [],
