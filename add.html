@@ -32,7 +32,11 @@
   .choice label.take:has(input:checked) { background:var(--green); color:#04220f; border-color:var(--green); }
   .choice label.skip:has(input:checked) { background:var(--red); color:#2a0505; border-color:var(--red); }
   .drop { border:2px dashed var(--line); border-radius:12px; padding:22px; text-align:center; color:var(--muted); cursor:pointer; }
-  .drop.over { border-color:var(--accent); color:var(--text); }
+  .drop.over, .drop.active { border-color:var(--accent); color:var(--text); }
+  .drop.active { background:rgba(122,162,255,.08); }
+  .group { margin-top:14px; }
+  .group h3 { margin:0 0 6px; font-size:15px; }
+  .pick { background:none; border:0; color:var(--accent); text-decoration:underline; cursor:pointer; font:inherit; padding:0; }
   .pics { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:10px; }
   .pic { position:relative; border:1px solid var(--line); border-radius:10px; overflow:hidden; background:var(--panel2); }
   .pic img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
@@ -114,10 +118,9 @@
     <input type="text" id="subsection" list="subs" placeholder="e.g. Breakouts, FOMO">
     <datalist id="subs"></datalist>
 
-    <label>Pictures <span class="muted">(drop, pick, or paste a screenshot with Ctrl+V)</span></label>
-    <div class="drop" id="drop">Click to choose pictures, drag them here, or press Ctrl+V to paste a screenshot</div>
+    <label>Charts <span class="muted">(click a box, then paste with Ctrl+V, drag pictures in, or choose files)</span></label>
+    <div id="groups"></div>
     <input type="file" id="files" accept="image/*" multiple hidden>
-    <div class="pics" id="pics"></div>
 
     <label for="notes">Context / notes</label>
     <textarea id="notes" placeholder="What was the setup? Why did you take it? What happened? Would you take it again, and why?"></textarea>
@@ -148,7 +151,7 @@
    You can also edit this file by hand on GitHub:
      - category must be "take" (Would take again) or "skip" (Would NOT take again)
      - subsection is any group name you like, or "" for none
-     - images are file names in the main folder, e.g. ["nvda.png"]
+     - charts holds pictures per timeframe, e.g. "Daily": ["nvda.png"] (file names in the main folder)
      - in notes, \\n means a new line
    ===================================================================== */
 
@@ -171,7 +174,11 @@
   };
 
   let data = { SITE: null, TRADES: [], sha: null };
-  let pics = [];          // {kind:"existing", name} or {kind:"new", name, b64, url}
+  // Picture boxes on the form. Change these names to change the boxes.
+  const TIMEFRAMES = ["Daily", "7h", "LTF"];
+  const emptyPics = () => { const o = {}; TIMEFRAMES.forEach((g) => (o[g] = [])); o.Other = []; return o; };
+  let pics = emptyPics(); // per box: {kind:"existing", name} or {kind:"new", b64, url, ext}
+  let activeGroup = TIMEFRAMES[0];
   let editingId = null;
 
   // ---------- GitHub API ----------
@@ -240,33 +247,48 @@
       fr.readAsDataURL(file);
     });
   }
-  async function addFiles(files) {
+  async function addFiles(files, g) {
     for (const f of files) {
-      if (!f.type.startsWith("image/")) continue;
+      if (!f || !f.type.startsWith("image/")) continue;
       const r = await readFile(f);
-      pics.push({ kind: "new", url: r.url, ext: r.ext, b64: r.url.split(",")[1] });
+      pics[g].push({ kind: "new", url: r.url, ext: r.ext, b64: r.url.split(",")[1] });
     }
     renderPics();
   }
   function renderPics() {
     const base = location.href.replace(/[^/]*$/, "");
-    $("pics").innerHTML = pics.map((p, i) =>
-      `<div class="pic"><img src="${esc(p.kind === "new" ? p.url : base + encodeURI(p.name))}" alt="">
-        <button type="button" data-i="${i}" aria-label="Remove picture">×</button></div>`).join("");
+    const groups = TIMEFRAMES.concat(pics.Other.length ? ["Other"] : []);
+    $("groups").innerHTML = groups.map((g) => `
+      <div class="group"><h3>${esc(g)}</h3>
+        <div class="drop ${g === activeGroup ? "active" : ""}" data-g="${esc(g)}" tabindex="0">
+          ${g === activeGroup ? "<b>Ctrl+V pastes here.</b> " : "Click here, then Ctrl+V to paste. "}Or drag pictures in, or
+          <button type="button" class="pick" data-pick="${esc(g)}">choose files</button>
+        </div>
+        <div class="pics">${pics[g].map((p, i) =>
+          `<div class="pic"><img src="${esc(p.kind === "new" ? p.url : base + encodeURI(p.name))}" alt="">
+            <button type="button" data-g="${esc(g)}" data-i="${i}" aria-label="Remove picture">×</button></div>`).join("")}</div>
+      </div>`).join("");
   }
-  $("pics").addEventListener("click", (e) => {
-    const b = e.target.closest("button[data-i]");
-    if (b) { pics.splice(+b.dataset.i, 1); renderPics(); }
+  const groupsEl = $("groups");
+  groupsEl.addEventListener("click", (e) => {
+    const rm = e.target.closest("button[data-i]");
+    if (rm) { pics[rm.dataset.g].splice(+rm.dataset.i, 1); renderPics(); return; }
+    const pick = e.target.closest("[data-pick]");
+    if (pick) { activeGroup = pick.dataset.pick; renderPics(); $("files").click(); return; }
+    const d = e.target.closest(".drop");
+    if (d) { activeGroup = d.dataset.g; renderPics(); }
   });
-  $("drop").onclick = () => $("files").click();
-  $("files").onchange = (e) => { addFiles([...e.target.files]); e.target.value = ""; };
-  $("drop").addEventListener("dragover", (e) => { e.preventDefault(); $("drop").classList.add("over"); });
-  $("drop").addEventListener("dragleave", () => $("drop").classList.remove("over"));
-  $("drop").addEventListener("drop", (e) => { e.preventDefault(); $("drop").classList.remove("over"); addFiles([...e.dataTransfer.files]); });
+  $("files").onchange = (e) => { addFiles([...e.target.files], activeGroup); e.target.value = ""; };
+  groupsEl.addEventListener("dragover", (e) => { const d = e.target.closest(".drop"); if (d) { e.preventDefault(); d.classList.add("over"); } });
+  groupsEl.addEventListener("dragleave", (e) => { const d = e.target.closest(".drop"); if (d) d.classList.remove("over"); });
+  groupsEl.addEventListener("drop", (e) => {
+    const d = e.target.closest(".drop"); if (!d) return;
+    e.preventDefault(); activeGroup = d.dataset.g; addFiles([...e.dataTransfer.files], d.dataset.g);
+  });
   document.addEventListener("paste", (e) => {
     if ($("editor").hidden) return;
     const files = [...(e.clipboardData?.items || [])].filter((i) => i.type.startsWith("image/")).map((i) => i.getAsFile());
-    if (files.length) { e.preventDefault(); addFiles(files); }
+    if (files.length) { e.preventDefault(); addFiles(files, activeGroup); }
   });
 
   // ---------- Form ----------
@@ -275,7 +297,7 @@
   const category = () => document.querySelector("input[name=category]:checked").value;
 
   function resetForm() {
-    editingId = null; pics = [];
+    editingId = null; pics = emptyPics(); activeGroup = TIMEFRAMES[0];
     ["title", "ticker", "result", "subsection", "notes"].forEach((id) => ($(id).value = ""));
     $("date").value = today(); $("direction").value = "Long";
     document.querySelector("input[name=category][value=take]").checked = true;
@@ -290,7 +312,10 @@
     $("direction").value = t.direction || ""; $("result").value = t.result || "";
     $("subsection").value = t.subsection || ""; $("notes").value = t.notes || "";
     const r = document.querySelector(`input[name=category][value=${t.category === "skip" ? "skip" : "take"}]`); r.checked = true;
-    pics = (t.images || []).map((name) => ({ kind: "existing", name }));
+    pics = emptyPics(); activeGroup = TIMEFRAMES[0];
+    Object.entries(t.charts || {}).forEach(([g, names]) =>
+      (names || []).forEach((name) => (pics[TIMEFRAMES.includes(g) ? g : "Other"]).push({ kind: "existing", name })));
+    (t.images || []).forEach((name) => pics.Other.push({ kind: "existing", name }));
     $("form-title").textContent = "Editing: " + (t.title || t.id); $("publish").textContent = "Save changes";
     $("cancel-edit").hidden = false;
     renderPics();
@@ -344,20 +369,29 @@
         id = base; let n = 2;
         while (data.TRADES.some((t) => t.id === id)) id = base + "-" + n++;
       }
-      const images = [];
-      for (let i = 0; i < pics.length; i++) {
-        const p = pics[i];
-        if (p.kind === "existing") { images.push(p.name); continue; }
-        const name = `${id}-${Date.now().toString(36)}-${i + 1}.${p.ext}`;
-        status("status", "work", `Uploading picture ${i + 1} of ${pics.length}…`);
-        await uploadImage(name, p.b64);
-        p.kind = "existing"; p.name = name; // don't upload twice if saving fails later
-        images.push(name);
+      const total = Object.values(pics).flat().filter((p) => p.kind === "new").length;
+      let done = 0;
+      const saved = {};
+      for (const g of Object.keys(pics)) {
+        saved[g] = [];
+        for (let i = 0; i < pics[g].length; i++) {
+          const p = pics[g][i];
+          if (p.kind !== "existing") {
+            const name = `${id}-${slug(g)}-${Date.now().toString(36)}-${i + 1}.${p.ext}`;
+            status("status", "work", `Uploading picture ${++done} of ${total}…`);
+            await uploadImage(name, p.b64);
+            p.kind = "existing"; p.name = name; // don't upload twice if saving fails later
+          }
+          saved[g].push(p.name);
+        }
       }
+      const charts = {};
+      TIMEFRAMES.forEach((g) => { if (saved[g].length) charts[g] = saved[g]; });
+      const images = saved.Other;
       const trade = {
         id, title, date, ticker: $("ticker").value.trim().toUpperCase(), direction: $("direction").value,
         result: $("result").value.trim(), category: category(), subsection: $("subsection").value.trim(),
-        images, notes: $("notes").value.replace(/\r\n/g, "\n").trim(),
+        charts, images, notes: $("notes").value.replace(/\r\n/g, "\n").trim(),
       };
       status("status", "work", "Saving the trade…");
       const list = editingId
