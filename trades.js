@@ -44,19 +44,5 @@ const TRADES = [
       "nq-2026-12-17-mxs2s8lb-1.png"
     ],
     "notes": "test"
-  },
-  {
-    "id": "example-tsla-fomo",
-    "title": "TSLA chase after a big green candle",
-    "date": "2026-12-12",
-    "ticker": "TSLA",
-    "direction": "Long",
-    "result": "-1R",
-    "category": "skip",
-    "subsection": "FOMO",
-    "images": [
-      "images/example-skip.svg"
-    ],
-    "notes": "EXAMPLE TRADE — replace me with a real one.\n\nBought after a huge candle because I was scared to miss it. No level, no plan, stop was a guess.\n\nWhy I wouldn't take it again: entered on emotion, not a setup."
   }
 ];
