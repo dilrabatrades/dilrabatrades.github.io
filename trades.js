@@ -16,6 +16,22 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "test-2026-12-17",
+    "title": "test",
+    "date": "2026-12-17",
+    "ticker": "",
+    "direction": "Long",
+    "result": "",
+    "category": "take",
+    "subsection": "",
+    "images": [
+      "test-2026-12-17-mxs2v7tg-1.png",
+      "test-2026-12-17-mxs2v8p6-2.png",
+      "test-2026-12-17-mxs2v9jo-3.png"
+    ],
+    "notes": "test 3 images"
+  },
+  {
     "id": "nq-2026-12-17",
     "title": "NQ",
     "date": "2026-12-17",
