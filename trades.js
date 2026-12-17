@@ -26,7 +26,7 @@ const TRADES = [
     "subsection": "Breakout",
     "charts": {
       "Daily": [
-        "nq-2026-07-07-daily-mxs3kfqf-1.png"
+        "nq-2026-07-07-daily-mxs3sal9-1.png"
       ],
       "7h": [
         "nq-2026-07-07-7h-mxs3kgko-1.png"
