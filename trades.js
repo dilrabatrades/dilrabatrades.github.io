@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-08-06",
+    "title": "NQ",
+    "date": "2026-08-06",
+    "ticker": "NQ",
+    "direction": "Long",
+    "result": "+2R",
+    "category": "skip",
+    "subsection": "Manipulation of Level",
+    "charts": {
+      "Daily": [
+        "nq-2026-08-06-daily-mxwh02zi-1.png"
+      ],
+      "7h": [
+        "nq-2026-08-06-7h-mxwh03sv-1.png"
+      ],
+      "LTF": [
+        "nq-2026-08-06-ltf-mxwh04r4-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: Reversal of PDL\n7h: NY Reversal Profile\nLTF: ES sweeps out PDL, making way for NQ, the leading asset, to give an entry\n\nDespite the win, I won't take this trade again because of the small range on the opposing body. Over the long term, I don't see this yielding a positive return if I keep taking these small-range opposing bodies."
+  },
+  {
     "id": "es-2026-08-05",
     "title": "ES",
     "date": "2026-08-05",
