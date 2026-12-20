@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-08-04",
+    "title": "NQ",
+    "date": "2026-08-04",
+    "ticker": "",
+    "direction": "Long",
+    "result": "BE",
+    "category": "take",
+    "subsection": "Breakout",
+    "charts": {
+      "Daily": [
+        "nq-2026-08-04-daily-mxw0hijh-1.png"
+      ],
+      "7h": [
+        "nq-2026-08-04-7h-mxw0hjg3-1.png"
+      ],
+      "LTF": [
+        "nq-2026-08-04-ltf-mxw0hk8q-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: One-sided bullish to the daily high\n7h: Asia Reversal profile\nLTF: 3m breakout entry with support from NY open volatility.\n\nI took BE here because I was overthinking. Emotions aside, this entry + framework is something I want to continue to take."
+  },
+  {
     "id": "nq-2026-07-24",
     "title": "NQ",
     "date": "2026-07-24",
