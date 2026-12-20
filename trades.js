@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "es-2026-08-05",
+    "title": "ES",
+    "date": "2026-08-05",
+    "ticker": "ES",
+    "direction": "Long",
+    "result": "-1R",
+    "category": "skip",
+    "subsection": "Breakout",
+    "charts": {
+      "Daily": [
+        "es-2026-08-05-daily-mxwg2g0s-1.png"
+      ],
+      "7h": [
+        "es-2026-08-05-7h-mxwg2h2g-1.png"
+      ],
+      "LTF": [
+        "es-2026-08-05-ltf-mxwg2hw1-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: Bullish continuation of the previous day\n7h: Asia reversal profile\nLTF: 5m breakout closure - the breakout logic is from NQ, however, entry is on ES\n\nA couple of takeaways from this entry:\n1. Entry on the lagging asset will always incur additional risks\n2. After the strength switch, NQ had a breakout framework to work with but still failed the closure that would complete the framework.\n3. A deep run after engaging with the Intraday High is not indicative of a true expansion day."
+  },
+  {
     "id": "nq-2026-08-04",
     "title": "NQ",
     "date": "2026-08-04",
