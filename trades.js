@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-08-07",
+    "title": "NQ",
+    "date": "2026-08-07",
+    "ticker": "NQ",
+    "direction": "Long",
+    "result": "-1R",
+    "category": "skip",
+    "subsection": "9:30am Continuation",
+    "charts": {
+      "Daily": [
+        "nq-2026-08-07-daily-mxwho3ed-1.png"
+      ],
+      "7h": [
+        "nq-2026-08-07-7h-mxwho44q-1.png"
+      ],
+      "LTF": [
+        "nq-2026-08-07-ltf-mxwho51k-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: Continuation of previous day reversal\n7h: Asia Reversal \nLTF: 4m entry after NY open \n\nThe key takeaway here is the deep opposing run after NFP. \n\nWe had a bullish daily framework, bullish premarket price action, and bullish NFP news. However, approaching 9:30 AM, price began making a deep opposing move. This was unusual behavior for a true expansion day, especially given the strong bullish alignment leading into the open."
+  },
+  {
     "id": "nq-2026-08-06",
     "title": "NQ",
     "date": "2026-08-06",
