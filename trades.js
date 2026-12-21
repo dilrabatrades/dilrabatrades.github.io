@@ -59,7 +59,7 @@ const TRADES = [
       ]
     },
     "images": [],
-    "notes": "Daily: Bearish Continuation\n7h: SMT NY Reversal Profile \nLTF: 3m continuation entry supported by the NY Open dump\n\nThis day can also be classified as a large-wick day. While the entry itself was generally valid and tends to work more often than not, taking it before price reached the Daily Open level made it less ideal in my opinion.\n\nMy general rule of thumb for large-wick days is to finish trading before price engages with the Daily Open."
+    "notes": "Daily: Bearish Continuation\n7h: SMT NY Reversal Profile \nLTF: 3m continuation entry supported by the NY Open dump\n\nThis day can also be classified as a large-wick day. While the entry itself is valid and tends to work more often than not, taking it before price reached the Daily Open level made it less ideal in my opinion.\n\nMy general rule of thumb for large-wick days is to finish trading before price engages with the Daily Open."
   },
   {
     "id": "nq-2026-08-14",
