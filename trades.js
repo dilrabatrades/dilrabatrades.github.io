@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-08-14",
+    "title": "NQ",
+    "date": "2026-08-14",
+    "ticker": "NQ",
+    "direction": "Long",
+    "result": "-1R",
+    "category": "skip",
+    "subsection": "Manipulation of Level",
+    "charts": {
+      "Daily": [
+        "nq-2026-08-14-daily-mxwielsa-1.png"
+      ],
+      "7h": [
+        "nq-2026-08-14-7h-mxwiemv3-1.png"
+      ],
+      "LTF": [
+        "nq-2026-08-14-ltf-mxwientc-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: Bullish continuation profile\n7h: SMT of NY reversal profile\nLTF: 5m continuation entry after ES made SMT with NQ at the intraday low\n\nThe entry occurs within a congested area, where the CISD lacks meaningful context. Despite the SMT provided by ES, the market has yet to demonstrate any clear intent to break out of this range and shift bullish."
+  },
+  {
     "id": "nq-2026-08-07",
     "title": "NQ",
     "date": "2026-08-07",
