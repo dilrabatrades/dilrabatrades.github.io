@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-08-25",
+    "title": "NQ",
+    "date": "2026-08-25",
+    "ticker": "NQ",
+    "direction": "Long",
+    "result": "-1R",
+    "category": "skip",
+    "subsection": "9:30am Continuation",
+    "charts": {
+      "Daily": [
+        "nq-2026-08-25-daily-mxxsi6re-1.png"
+      ],
+      "7h": [
+        "nq-2026-08-25-7h-mxxsi7iq-1.png"
+      ],
+      "LTF": [
+        "nq-2026-08-25-ltf-mxxsi8au-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: Bullish reversal\n7h: Asia reversal profile\nLTF: 5m continuation entry supported by NY open\n\nPremarket price action was ideal for a true expansion day however it started dying down before NY open. At the open, price did provide the 5m CISD, but it lacks meaningful context as it was just another CISD in a congested area.\n\nA similar trade is: https://dilrabatrades.github.io/#nq-2026-08-14"
+  },
+  {
     "id": "nq-2026-08-21",
     "title": "NQ",
     "date": "2026-08-21",
