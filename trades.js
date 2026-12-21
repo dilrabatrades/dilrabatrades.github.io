@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-09-04",
+    "title": "NQ",
+    "date": "2026-09-04",
+    "ticker": "NQ",
+    "direction": "Long",
+    "result": "-1R",
+    "category": "take",
+    "subsection": "9:30am Continuation",
+    "charts": {
+      "Daily": [
+        "nq-2026-09-04-daily-mxxte1cs-1.png"
+      ],
+      "7h": [
+        "nq-2026-09-04-7h-mxxte2db-1.png"
+      ],
+      "LTF": [
+        "nq-2026-09-04-ltf-mxxte34s-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: One-sided bullish \n7h: SMT of NY Reversal Profile\nLTF: 3m continuation entry supported by NY open\n\nThe NFP reaction is not as ideal, however, price began recovering after the news release, with the NY open supporting the bullish expansion. A standard 3-minute continuation entry presented itself but ultimately failed.\n\nI'd classify this as more of a B setup, though I could still see this types of entry working out more often than not with proper trade management (BE/partials)"
+  },
+  {
     "id": "nq-2026-08-25",
     "title": "NQ",
     "date": "2026-08-25",
