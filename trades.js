@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "es-2026-09-18",
+    "title": "ES",
+    "date": "2026-09-18",
+    "ticker": "ES",
+    "direction": "Short",
+    "result": "BE",
+    "category": "skip",
+    "subsection": "Breakout",
+    "charts": {
+      "Daily": [
+        "es-2026-09-18-daily-my27dnar-1.png"
+      ],
+      "7h": [
+        "es-2026-09-18-7h-my27do5e-1.png"
+      ],
+      "LTF": [
+        "es-2026-09-18-ltf-my27dow9-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: PDH sweep\n7h: London Reversal\nLTF: 4m breakout entry\n\nI used the wrong intraday low level to assess for a reaction (breakout/manipulation). This trade definitely could have been easily avoided."
+  },
+  {
     "id": "nq-2026-09-15",
     "title": "NQ",
     "date": "2026-09-15",
