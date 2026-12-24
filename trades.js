@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-09-22",
+    "title": "NQ",
+    "date": "2026-09-22",
+    "ticker": "NQ",
+    "direction": "Long",
+    "result": "+2R",
+    "category": "take",
+    "subsection": "Breakout",
+    "charts": {
+      "Daily": [
+        "nq-2026-09-22-daily-my27w83j-1.png"
+      ],
+      "7h": [
+        "nq-2026-09-22-7h-my27w8vs-1.png"
+      ],
+      "LTF": [
+        "nq-2026-09-22-ltf-my27w9vf-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: Bullish continuation\n7h: London reversal profile\nLTF: 4m breakout entry on the leading asset (NQ)\n\nThis is a tricky one, but the framework + logic checks out for the breakout entry. ES did have a clear reaction at PDH, which is a relevant high, but I am leaning towards the higher-probability bullish framework here. (Daily Bullish -> London Reversal -> Breakout)"
+  },
+  {
     "id": "es-2026-09-18",
     "title": "ES",
     "date": "2026-09-18",
