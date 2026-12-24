@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-09-15",
+    "title": "NQ",
+    "date": "2026-09-15",
+    "ticker": "NQ",
+    "direction": "Long",
+    "result": "-1R",
+    "category": "skip",
+    "subsection": "9:30am Continuation",
+    "charts": {
+      "Daily": [
+        "nq-2026-09-15-daily-my1wn0rg-1.png"
+      ],
+      "7h": [
+        "nq-2026-09-15-7h-my1wn1p6-1.png"
+      ],
+      "LTF": [
+        "nq-2026-09-15-ltf-my1wn2hi-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: SMT of PDL for a bullish profile\n7h: London Reversal\nLTF: 5-minute continuation entry from NY open volatility.\n\nAnother one of those entries where it lacks meaningful context, as it was just another CISD in a congested area."
+  },
+  {
     "id": "nq-2026-09-04",
     "title": "NQ",
     "date": "2026-09-04",
