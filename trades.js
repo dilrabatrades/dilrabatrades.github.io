@@ -16,6 +16,29 @@ const SITE = {
 
 const TRADES = [
   {
+    "id": "nq-2026-09-24",
+    "title": "NQ",
+    "date": "2026-09-24",
+    "ticker": "NQ",
+    "direction": "Long",
+    "result": "-1R",
+    "category": "skip",
+    "subsection": "Large Wick",
+    "charts": {
+      "Daily": [
+        "nq-2026-09-24-daily-my28q47d-1.png"
+      ],
+      "7h": [
+        "nq-2026-09-24-7h-my28q4xi-1.png"
+      ],
+      "LTF": [
+        "nq-2026-09-24-ltf-my28q5n7-1.png"
+      ]
+    },
+    "images": [],
+    "notes": "Daily: PDL as relevant level\n7h: Late london reversal into NY\nLTF: 3m entry from NY open volatility\n\nWith PDL as the relevant low here, price showed no manipulation/reversal reaction there but instead a continuation through it. The sudden bullish reversal is not supported by any daily level despite it \"looking\" great."
+  },
+  {
     "id": "nq-2026-09-22",
     "title": "NQ",
     "date": "2026-09-22",
