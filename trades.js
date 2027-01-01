@@ -864,7 +864,7 @@ const TRADES = [
       ]
     },
     "images": [],
-    "notes": "Daily: Intraday manipulation of relevant low\n7h: Late London Reversal -> NY Continuation\nLTF: 5m continuation entry with target to Daily Open level\n\nI took the lagging asset, as NQ had already hit the Daily Open level when I entered.\n\nPro Tip: Usually, on large-wick reversal days, we want to use the Daily Open level as our TP"
+    "notes": "Daily: Intraday manipulation of relevant low\n7h: Late London Reversal -> NY Continuation\nLTF: 5m continuation entry with target to Daily Open level\n\nI took the lagging asset, as NQ had already hit the Daily Open level when I entered."
   },
   {
     "id": "nq-2026-07-07",
